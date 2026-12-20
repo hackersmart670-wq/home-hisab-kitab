@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hisab Kitab Pro - Abu ke Liye Khas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #e9eef5;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        /* ================= LOGIN / SIGNUP SCREEN ================= */
+        #auth-screen {
+            background: #fff;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .brand-logo {
+            font-size: 36px;
+            margin-bottom: 5px;
+        }
+        #auth-screen h2 {
+            color: #1e3a8a;
+            margin-bottom: 5px;
+        }
+        #auth-screen p.subtitle {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #64748b;
+            border-bottom: 3px solid transparent;
+        }
+        .auth-tab.active {
+            color: #1e3a8a;
+            border-bottom: 3px solid #1e3a8a;
+        }
+        .input-group {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+            color: #475569;
+            font-weight: 600;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+        .input-group input:focus {
+            border-color: #1e3a8a;
+        }
+        .btn-primary {
+            width: 100%;
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        .btn-primary:hover { background-color: #1d4ed8; }
+
+        .divider {
+            margin: 18px 0;
+            position: relative;
+            text-align: center;
+        }
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        .divider span {
+            background: #fff;
+            padding: 0 10px;
+            position: relative;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .social-btn {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .social-btn:hover { background: #f8fafc; }
+        .social-btn.fb {
+            background: #1877f2;
+            color: white;
+            border: none;
+        }
+        .social-btn.fb:hover { background: #166fe5; }
+        .error-msg {
+            color: #dc2626;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        /* ================= MAIN SOFTWARE DASHBOARD ================= */
+        #app-screen {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .topbar {
+            background: #1e3a8a;
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .topbar h1 { font-size: 20px; }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+        .btn-logout {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .btn-logout:hover { background: #dc2626; }
+
+        .app-body { padding: 25px; }
+
+        .summary-cards {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .card {
+            flex: 1;
+            min-width: 180px;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+        }
+        .card.income { background-color: #10b981; }
+        .card.expense { background-color: #ef4444; }
+        .card.balance { background-color: #3b82f6; }
+        .card h3 { font-size: 13px; font-weight: normal; margin-bottom: 6px; opacity: 0.9; }
+        .card p { font-size: 24px; font-weight: bold; }
+
+        .form-section {
+            background-color: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .form-row input, .form-row select {
+            flex: 1;
+            min-width: 130px;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .btn-add {
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .btn-add:hover { background-color: #1d4ed8; }
+
+        .table-wrap { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+        th { background-color: #f1f5f9; color: #475569; }
+        .type-income { color: #10b981; font-weight: bold; }
+        .type-expense { color: #ef4444; font-weight: bold; }
+        .btn-del {
+            background-color: #fee2e2;
+            color: #ef4444;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-print {
+            background-color: #475569;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn-clear {
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        @media print {
+            .topbar .btn-logout, .form-section, .actions, .btn-del, th:last-child, td:last-child {
+                display: none !important;
+            }
+            body { background: white; padding: 0; }
+            #app-screen { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= 1. LOGIN / SIGNUP SCREEN ================= -->
+    <div id="auth-screen">
+        <div class="brand-logo">📒</div>
+        <h2>Hisab Kitab Pro</h2>
+        <p class="subtitle">Apna Mehfooz Account Banayein ya Login Karein</p>
+
+        <div class="auth-tabs">
+            <div class="auth-tab active" id="tab-login" onclick="switchTab('login')">Login</div>
+            <div class="auth-tab" id="tab-signup" onclick="switchTab('signup')">Naya Account (Sign Up)</div>
+        </div>
+
+        <div class="error-msg" id="auth-error"></div>
+
+        <!-- Login Form -->
+        <div id="login-form">
+            <div class="input-group">
+                <label>Email ya Username</label>
+                <input type="text" id="login-email" placeholder="misal: abu@gmail.com">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="login-pass" placeholder="Apna password likhein">
+            </div>
+            <button class="btn-primary" onclick="handleLogin()">Login Karein</button>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signup-form" style="display: none;">
+            <div class="input-group">
+                <label>Poora Naam (Full Name)</label>
+                <input type="text" id="signup-name" placeholder="misal: Muhammad Ali">
+            </div>
+            <div class="input-group">
+                <label>Email ya Username</label>
+                <input type="text" id="signup-email" placeholder="misal: abu@gmail.com">
+            </div>
+            <div class="input-group">
+                <label>Password Banayein</label>
+                <input type="password" id="signup-pass" placeholder="Kam az kam 4 huroof">
+            </div>
+            <button class="btn-primary" onclick="handleSignup()">Account Banayein</button>
+        </div>
+
+        <div class="divider"><span>YA IS SE CONTINUE KAREIN</span></div>
+
+        <button class="social-btn" onclick="socialLogin('Google')">
+            <span style="color:#ea4335; font-weight:bold; font-size:16px;">G</span> Continue with Google
+        </button>
+        <button class="social-btn fb" onclick="socialLogin('Facebook')">
+            <span style="font-weight:bold; font-size:16px;">f</span> Continue with Facebook
+        </button>
+    </div>
+
+    <!-- ================= 2. MAIN SOFTWARE DASHBOARD ================= -->
+    <div id="app-screen">
+        <div class="topbar">
+            <h1>📒 Hisab Kitab Pro</h1>
+            <div class="user-info">
+                <span id="welcome-user">Assalam-o-Alaikum!</span>
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="app-body">
+            <div class="summary-cards">
+                <div class="card income">
+                    <h3>Kul Aamdani (Income)</h3>
+                    <p id="total-income">Rs. 0</p>
+                </div>
+                <div class="card expense">
+                    <h3>Kul Kharcha (Expense)</h3>
+                    <p id="total-expense">Rs. 0</p>
+                </div>
+                <div class="card balance">
+                    <h3>Baaqi Bachat (Balance)</h3>
+                    <p id="total-balance">Rs. 0</p>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-row">
+                    <input type="text" id="desc" placeholder="Tafseel (maslan: Ration, Salary, Bill)">
+                    <input type="number" id="amount" placeholder="Raqam (Rs.)">
+                    <select id="type">
+                        <option value="expense">Kharcha (-)</option>
+                        <option value="income">Aamdani (+)</option>
+                    </select>
+                    <input type="date" id="date">
+                    <button class="btn-add" onclick="addTransaction()">Shamil Karein</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tareekh</th>
+                            <th>Tafseel</th>
+                            <th>Qisam</th>
+                            <th>Raqam</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transaction-list"></tbody>
+                </table>
+            </div>
+
+            <div class="actions">
+                <button class="btn-print" onclick="window.print()">🖨️ Print Report</button>
+                <button class="btn-clear" onclick="clearAll()">Is Account ka Record Saaf Karein</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Default date set karna
+        document.getElementById('date').valueAsDate = new Date();
+
+        // Users aur Active User ko browser memory se load karna
+        let users = JSON.parse(localStorage.getItem('hk_users')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('hk_currentUser')) || null;
+
+        // Tab badalna (Login vs Signup)
+        function switchTab(tab) {
+            document.getElementById('auth-error').style.display = 'none';
+            if (tab === 'login') {
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('signup-form').style.display = 'none';
+                document.getElementById('tab-login').classList.add('active');
+                document.getElementById('tab-signup').classList.remove('active');
+            } else {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('signup-form').style.display = 'block';
+                document.getElementById('tab-signup').classList.add('active');
+                document.getElementById('tab-login').classList.remove('active');
+            }
+        }
+
+        function showError(msg) {
+            const err = document.getElementById('auth-error');
+            err.innerText = msg;
+            err.style.display = 'block';
+        }
+
+        // Naya Account banana
+        function handleSignup() {
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim().toLowerCase();
+            const pass = document.getElementById('signup-pass').value;
+
+            if (!name || !email || pass.length < 4) {
+                showError('Meharbani kar ke Naam, Email aur kam az kam 4 huroof ka Password likhein!');
+                return;
+            }
+            if (users.find(u => u.email === email)) {
+                showError('Yeh Email pehle se registered hai! Login karein.');
+                return;
+            }
+
+            const newUser = { name, email, pass, provider: 'Local' };
+            users.push(newUser);
+            localStorage.setItem('hk_users', JSON.stringify(users));
+
+            loginUser(newUser);
+        }
+
+        // Login karna
+        function handleLogin() {
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const pass = document.getElementById('login-pass').value;
+
+            const user = users.find(u => u.email === email && u.pass === pass);
+            if (!user) {
+                showError('Email ya Password ghalat hai!');
+                return;
+            }
+            loginUser(user);
+        }
+
+        // Google / Facebook Quick Sign-In
+        function socialLogin(provider) {
+            const email = prompt(provider + ' Account ka Email ya Naam likhein (misal: abu@gmail.com):');
+            if (!email || email.trim() === '') return;
+
+            const cleanEmail = email.trim().toLowerCase();
+            let user = users.find(u => u.email === cleanEmail);
+            if (!user) {
+                const name = cleanEmail.split('@')[0];
+                user = { name: name.charAt(0).toUpperCase() + name.slice(1), email: cleanEmail, pass: '', provider: provider };
+                users.push(user);
+                localStorage.setItem('hk_users', JSON.stringify(users));
+            }
+            loginUser(user);
+        }
+
+        // User ko andar bhejna
+        function loginUser(user) {
+            currentUser = user;
+            localStorage.setItem('hk_currentUser', JSON.stringify(user));
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('app-screen').style.display = 'block';
+            document.getElementById('welcome-user').innerText = `Assalam-o-Alaikum, ${user.name}!`;
+            updateUI();
+        }
+
+        // Logout karna
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('hk_currentUser');
+            document.getElementById('app-screen').style.display = 'none';
+            document.getElementById('auth-screen').style.display = 'block';
+            document.getElementById('login-email').value = '';
+            document.getElementById('login-pass').value = '';
+        }
+
+        // Har user ka apna alag data key
+        function getDataKey() {
+            return 'hk_data_' + (currentUser ? currentUser.email : 'guest');
+        }
+
+        function getTransactions() {
+            return JSON.parse(localStorage.getItem(getDataKey())) || [];
+        }
+
+        function saveTransactions(data) {
+            localStorage.setItem(getDataKey(), JSON.stringify(data));
+        }
+
+        // Hisab Kitab update karna
+        function updateUI() {
+            if (!currentUser) return;
+            const transactions = getTransactions();
+            const list = document.getElementById('transaction-list');
+            list.innerHTML = '';
+
+            let income = 0;
+            let expense = 0;
+
+            transactions.forEach((t, index) => {
+                if (t.type === 'income') income += t.amount;
+                else expense += t.amount;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${t.date}</td>
+                    <td>${t.desc}</td>
+                    <td class="${t.type === 'income' ? 'type-income' : 'type-expense'}">
+                        ${t.type === 'income' ? 'Aamdani' : 'Kharcha'}
+                    </td>
+                    <td class="${t.type === 'income' ? 'type-income' : 'type-expense'}">
+                        Rs. ${t.amount.toLocaleString()}
+                    </td>
+                    <td><button class="btn-del" onclick="deleteTransaction(${index})">Delete</button></td>
+                `;
+                list.appendChild(row);
+            });
+
+            document.getElementById('total-income').innerText = `Rs. ${income.toLocaleString()}`;
+            document.getElementById('total-expense').innerText = `Rs. ${expense.toLocaleString()}`;
+            document.getElementById('total-balance').innerText = `Rs. ${(income - expense).toLocaleString()}`;
+        }
+
+        function addTransaction() {
+            const desc = document.getElementById('desc').value.trim();
+            const amount = parseFloat(document.getElementById('amount').value);
+            const type = document.getElementById('type').value;
+            const date = document.getElementById('date').value;
+
+            if (!desc || isNaN(amount) || amount <= 0) {
+                alert('Meharbani kar ke sahi tafseel aur raqam likhein!');
+                return;
+            }
+
+            const transactions = getTransactions();
+            transactions.unshift({ desc, amount, type, date });
+            saveTransactions(transactions);
+
+            document.getElementById('desc').value = '';
+            document.getElementById('amount').value = '';
+            updateUI();
+        }
+
+        function deleteTransaction(index) {
+            if (confirm('Kya aap yeh entry delete karna chahte hain?')) {
+                const transactions = getTransactions();
+                transactions.splice(index, 1);
+                saveTransactions(transactions);
+                updateUI();
+            }
+        }
+
+        function clearAll() {
+            if (confirm('Kya aap is account ka sara record khatam karna chahte hain?')) {
+                saveTransactions([]);
+                updateUI();
+            }
+        }
+
+        // Agar pehle se login hai to seedha software kholein
+        if (currentUser) {
+            loginUser(currentUser);
+        }
+    </script>
+</body>
+</html>
